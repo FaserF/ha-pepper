@@ -1,5 +1,11 @@
 # Hermes Fleet Configuration
 type: ha-integration
+
+ha_integration:
+  domain: pepper
+  categories:
+    - productivity_information.shopping_groceries
+  min_ha_version: "2024.12.0"
 profile: full
 openhands:
   enabled: true
