@@ -43,17 +43,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         CONF_SCAN_INTERVAL, entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
     )
 
-    username = entry.options.get(CONF_USERNAME, entry.data.get(CONF_USERNAME))
-    password = entry.options.get(CONF_PASSWORD, entry.data.get(CONF_PASSWORD))
+    username = entry.data.get(CONF_USERNAME)
+    password = entry.data.get(CONF_PASSWORD)
 
     cookies = entry.data.get("cookies")
     xsrf_token = entry.data.get("xsrf_token")
     headers = entry.data.get("headers")
-
-    if username != entry.data.get(CONF_USERNAME):
-        cookies = None
-        xsrf_token = None
-        headers = None
 
     _LOGGER.debug(
         "Setting up entry %s. Username: %s. Cookies: %s. Has Token: %s. Has Headers: %s",

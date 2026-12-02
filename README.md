@@ -54,22 +54,22 @@ A powerful, robust Home Assistant integration for **Pepper Deal Platforms** (MyD
 
 | Sensor | Entity ID | State | Description |
 | :--- | :--- | :--- | :--- |
-| 🔥 **Top Deals** | `sensor.pepper_top_deals` | Title of #1 deal | Main deal feed sensor. Rich feed statistics and deal items are stored in attributes. |
-| 🎁 **Freebies** | `sensor.pepper_freebies` | Title of top freebie | Lists all active gratis deals in attributes. |
-| 📈 **Feed Deal Count** | `sensor.pepper_feed_deal_count` | Number of deals | Total deals currently in the retrieved feed. |
-| 🕒 **Freshest Deal** | `sensor.pepper_freshest_deal` | Title of newest deal | The most recently published deal in the feed. |
-| 🔔 **Keyword Alerts** | `sensor.pepper_keyword_alerts` | Matched deal count | Count of deals matching your configured keywords *(disabled by default)*. |
-| 🎫 **Vouchers** | `sensor.pepper_vouchers` | Active voucher count | Active vouchers with voucher codes in attributes *(disabled by default)*. |
-| 🔌 **API Status** | `sensor.pepper_api_status` | `connected` / `error` | Diagnostic connection status with latency and error attributes. |
-| 🎯 **Smart Filter Deals** | `sensor.pepper_smart_filter_deals` | Matched deal count | Deals matching custom temperature, price, merchant, and keyword filters *(disabled by default)*. |
-| 🔍 **Dynamic Search** | `sensor.pepper_dynamic_search` | Title of top result | Live deal results updated via `pepper.set_search_query` action *(disabled by default)*. |
-| 📁 **Group Top Deals** | `sensor.pepper_<group>_top_deals` | Title of top group deal | Dynamic per configured category/group *(created when groups are configured)*. |
-| 📊 **Group Deal Count** | `sensor.pepper_<group>_deal_count` | Group deal count | Total deals in the configured category/group *(created when groups are configured)*. |
-| 👤 **User Account** | `sensor.pepper_user_account` | Username | Consolidated account details and statistics *(requires login, created automatically)*. |
+| 🔥 **Top Deals** | `sensor.mydealz_germany_top_deals` | Title of #1 deal | Main deal feed sensor. Rich feed statistics and deal items are stored in attributes. |
+| 🎁 **Freebies** | `sensor.mydealz_germany_freebies` | Title of top freebie | Lists all active gratis deals in attributes. |
+| 📈 **Feed Deal Count** | `sensor.mydealz_germany_feed_deal_count` | Number of deals | Total deals currently in the retrieved feed. |
+| 🕒 **Freshest Deal** | `sensor.mydealz_germany_freshest_deal` | Title of newest deal | The most recently published deal in the feed. |
+| 🔔 **Keyword Alerts** | `sensor.mydealz_germany_keyword_alerts` | Matched deal count | Count of deals matching your configured keywords *(disabled by default)*. |
+| 🎫 **Vouchers** | `sensor.mydealz_germany_vouchers` | Active voucher count | Active vouchers with voucher codes in attributes *(disabled by default)*. |
+| 🔌 **API Status** | `sensor.mydealz_germany_api_status` | `connected` / `error` | Diagnostic connection status with latency and error attributes. |
+| 🎯 **Smart Filter Deals** | `sensor.mydealz_germany_smart_filter_deals` | Matched deal count | Deals matching custom temperature, price, merchant, and keyword filters *(disabled by default)*. |
+| 🔍 **Dynamic Search** | `sensor.mydealz_germany_dynamic_search` | Title of top result | Live deal results updated via `pepper.set_search_query` action *(disabled by default)*. |
+| 📁 **Group Top Deals** | `sensor.mydealz_germany_<group>_top_deals` | Title of top group deal | Dynamic per configured category/group *(created when groups are configured)*. |
+| 📊 **Group Deal Count** | `sensor.mydealz_germany_<group>_deal_count` | Group deal count | Total deals in the configured category/group *(created when groups are configured)*. |
+| 👤 **User Account** | `sensor.mydealz_germany_user_account` | Username | Consolidated account details and statistics *(requires login, created automatically)*. |
 
-### Top Deals Attributes (`sensor.pepper_top_deals`)
+### Top Deals Attributes (`sensor.mydealz_germany_top_deals`)
 
-Feed-wide statistics are consolidated directly into `sensor.pepper_top_deals` attributes:
+Feed-wide statistics are consolidated directly into `sensor.mydealz_germany_top_deals` attributes:
 
 | Attribute | Type | Description |
 | :--- | :--- | :--- |
@@ -94,9 +94,9 @@ Feed-wide statistics are consolidated directly into `sensor.pepper_top_deals` at
 | `deal_type_distribution` | dict | Counts per thread type (`Deal`, `Voucher`, `Freebie`, `Discussion`). |
 | `sort_mode` | string | Configured sort mode (`hot` or `new`). |
 
-### User Account Attributes (`sensor.pepper_user_account`)
+### User Account Attributes (`sensor.mydealz_germany_user_account`)
 
-When logged in, user profile attributes are consolidated on `sensor.pepper_user_account`:
+When logged in, user profile attributes are consolidated on `sensor.mydealz_germany_user_account`:
 
 | Attribute | Type | Description |
 | :--- | :--- | :--- |
@@ -118,16 +118,16 @@ All binary sensors are **disabled by default**.
 
 | Sensor | Entity ID | Turns ON when... |
 | :--- | :--- | :--- |
-| 🔥 **High Temperature Alert** | `binary_sensor.pepper_high_temperature_alert` | Any deal in the feed exceeds the configured temperature threshold. |
-| 🔕 **Expired Keyword Deal** | `binary_sensor.pepper_expired_keyword_deal` | Any of your keyword-tracked deals has expired (`is_expired=true` or status ≠ Activated). |
-| 🎁 **Freebie Available** | `binary_sensor.pepper_freebie_available` | Any freebies are currently in the feed. |
-| 🎫 **Voucher Available** | `binary_sensor.pepper_voucher_available` | Any vouchers are currently in the feed. |
-| 🆕 **New Deal Available** | `binary_sensor.pepper_new_deal_available` | Any deals were published in the last 60 minutes. |
-| ⌛ **Expirable Deal Available** | `binary_sensor.pepper_expirable_deal_available` | Any active (non-expired) deal has an expiration date. |
-| 🔔 **Keyword Match Available** | `binary_sensor.pepper_keyword_match_available` | Any active (non-expired) deal matches the configured keywords. |
-| 🌶️ **Super Hot Deal Available** | `binary_sensor.pepper_super_hot_deal_available` | Any deal temperature in the feed exceeds 500°. |
-| ⚠️ **Price Error Available** | `binary_sensor.pepper_price_error_available` | Any active (non-expired) price error deal is in the feed. |
-| 🎯 **Smart Filter Match** | `binary_sensor.pepper_smart_filter_match` | Any active deal matches all custom configured smart filter rules. |
+| 🔥 **High Temperature Alert** | `binary_sensor.mydealz_germany_high_temperature_alert` | Any deal in the feed exceeds the configured temperature threshold. |
+| 🔕 **Expired Keyword Deal** | `binary_sensor.mydealz_germany_expired_keyword_deal` | Any of your keyword-tracked deals has expired (`is_expired=true` or status ≠ Activated). |
+| 🎁 **Freebie Available** | `binary_sensor.mydealz_germany_freebie_available` | Any freebies are currently in the feed. |
+| 🎫 **Voucher Available** | `binary_sensor.mydealz_germany_voucher_available` | Any vouchers are currently in the feed. |
+| 🆕 **New Deal Available** | `binary_sensor.mydealz_germany_new_deal_available` | Any deals were published in the last 60 minutes. |
+| ⌛ **Expirable Deal Available** | `binary_sensor.mydealz_germany_expirable_deal_available` | Any active (non-expired) deal has an expiration date. |
+| 🔔 **Keyword Match Available** | `binary_sensor.mydealz_germany_keyword_match_available` | Any active (non-expired) deal matches the configured keywords. |
+| 🌶️ **Super Hot Deal Available** | `binary_sensor.mydealz_germany_super_hot_deal_available` | Any deal temperature in the feed exceeds 500°. |
+| ⚠️ **Price Error Available** | `binary_sensor.mydealz_germany_price_error_available` | Any active (non-expired) price error deal is in the feed. |
+| 🎯 **Smart Filter Match** | `binary_sensor.mydealz_germany_smart_filter_match` | Any active deal matches all custom configured smart filter rules. |
 
 ---
 
@@ -177,7 +177,7 @@ Search for deals on the selected platform using HTML search scraping.
 Force the integration to immediately pull the latest data from the platform.
 
 ### `pepper.set_search_query`
-Update the search query string for the dynamic search sensor (`sensor.pepper_dynamic_search`) to track live search results on your dashboard.
+Update the search query string for the dynamic search sensor (`sensor.mydealz_germany_dynamic_search`) to track live search results on your dashboard.
 
 **Service Data:**
 - `query` (string, optional): The query to run for the dynamic search sensor (e.g. `rtx 4080`). Leave blank to clear.
@@ -249,10 +249,10 @@ A native Markdown card that loops through the deals attribute list and outputs t
 type: markdown
 title: "🔥 Top MyDealz Deals"
 content: >
-  {% if state_attr('sensor.pepper_top_deals', 'deals') %}
+  {% if state_attr('sensor.mydealz_germany_top_deals', 'deals') %}
     | Temp | Deal | Price | Händler | Typ |
     | :--- | :--- | :--- | :--- | :--- |
-    {% for deal in state_attr('sensor.pepper_top_deals', 'deals')[:10] %}
+    {% for deal in state_attr('sensor.mydealz_germany_top_deals', 'deals')[:10] %}
       | **{{ deal.temperature | int }}°** | [{{ deal.title }}]({{ deal.url }}) | {% if deal.price %}{{ deal.price }}€{% else %}-{% endif %} | *{{ deal.merchant }}* | {{ deal.type }} |
     {% endfor %}
   {% else %}
@@ -266,7 +266,7 @@ content: >
 alias: "Alert when tracked deal expires"
 trigger:
   - platform: state
-    entity_id: binary_sensor.pepper_expired_keyword_deal
+    entity_id: binary_sensor.mydealz_germany_expired_keyword_deal
     to: "on"
 action:
   - service: notify.mobile_app
@@ -281,14 +281,14 @@ action:
 alias: "Alert on fire deal"
 trigger:
   - platform: state
-    entity_id: binary_sensor.pepper_high_temperature_alert
+    entity_id: binary_sensor.mydealz_germany_high_temperature_alert
     to: "on"
 action:
   - service: notify.mobile_app
     data:
       title: "🔥 Feuer-Deal!"
       message: >
-        {{ state_attr('sensor.pepper_top_deals', 'deals') | selectattr('temperature', '>=', 500) | map(attribute='title') | first }}
+        {{ state_attr('sensor.mydealz_germany_top_deals', 'deals') | selectattr('temperature', '>=', 500) | map(attribute='title') | first }}
 ```
 
 ---
