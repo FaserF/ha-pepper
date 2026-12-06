@@ -26,6 +26,7 @@ All verified Pepper platforms share the same core GraphQL architecture, but run 
 Direct POST requests to localized `/graphql` endpoints without a session are protected by Cloudflare WAF and return `HTTP 418 I'm a teapot` with error message `{"message":"Whiiiiiiieeee","data":[]}`.
 
 To bypass this check:
+
 1. **Initialize Session:** Perform a GET request to the homepage `https://www.{domain}/`.
 2. **Extract Cookies:** Save the cookies returned in the response, notably `xsrf_t` and `pepper_session`.
 3. **Add Headers:** For all subsequent POST requests to `/graphql`:
@@ -51,6 +52,7 @@ To bypass this check:
 To get the actual "Hottest Deals of the Day" (the popular highlights shown on the main page/sidebar), query the `hottestWidget` field.
 
 #### Query Definition
+
 ```graphql
 query HottestWidget($filter: ThreadFilter!) {
   hottestWidget(filter: $filter) {
@@ -92,7 +94,9 @@ query HottestWidget($filter: ThreadFilter!) {
 ```
 
 #### Variables
+
 An empty filter `{}` defaults to retrieving the hottest deals of the day:
+
 ```json
 {
   "filter": {}
@@ -106,6 +110,7 @@ An empty filter `{}` defaults to retrieving the hottest deals of the day:
 To retrieve deals chronologically (e.g. "Newest Deals" tab), use the standard `threads` query.
 
 #### Query Definition
+
 ```graphql
 query getThreads($filter: ThreadFilter!) {
   threads(filter: $filter) {
@@ -148,7 +153,9 @@ query getThreads($filter: ThreadFilter!) {
 ```
 
 #### Variables
+
 Passing an empty filter returns the default newest deals:
+
 ```json
 {
   "filter": {}
@@ -218,6 +225,7 @@ mutation login($input: LoginUserInput!) {
 ```
 
 #### Variables
+
 ```json
 {
   "input": {
@@ -304,18 +312,22 @@ The `notifications` query exists and returns a `UserNotifications` object type. 
 ## 🖼️ Static Image CDN Resolution
 
 Images are resolved dynamically using the `mainImage` subfields. The image URL is constructed as:
-```
+
+```text
 {cdn_host}/{path}/{name}/re/300x300/qt/60/{name}.jpg
 ```
+
 Where `re/300x300/qt/60` is the default thumbnail cropping and compression profile used by the platforms.
 
 **Example:**
+
 - `path`: `threads/raw/abc`
 - `name`: `12345_1`
 - Result: `https://static.mydealz.de/threads/raw/abc/12345_1/re/300x300/qt/60/12345_1.jpg`
 
 The same pattern applies to user **avatar** images via `me.avatar`:
-```
+
+```text
 {cdn_host}/{path}/{name}/re/100x100/qt/60/{name}.jpg
 ```
 
@@ -324,6 +336,7 @@ The same pattern applies to user **avatar** images via `me.avatar`:
 ## 🚫 Anti-Ban & Rate-Limit Strategies
 
 To prevent IP bans or rate limits by the Pepper group firewalls:
+
 1. **User-Agent Rotation:** Randomize browser headers on every session initialization.
 2. **Session Persistence:** Retain session cookies (`xsrf_t` and `pepper_session`) across updates rather than re-logging on every call.
 3. **Shared Updates (Coordinator):** Fetch all deal types inside a single Home Assistant DataUpdateCoordinator call rather than requesting data individually per entity.

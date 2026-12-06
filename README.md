@@ -35,11 +35,11 @@ A powerful, robust Home Assistant integration for **Pepper Deal Platforms** (MyD
   | **Dealabs** (France) | `dealabs.com` | :white_check_mark: | Verified & working. |
   | **Pepper.pl** (Poland) | `pepper.pl` | :white_check_mark: | Verified & working. |
   | **Preisjäger** (Austria) | `preisjaeger.at` | :white_check_mark: | Verified & working. |
-  | **Pepper.it** (Italy) | :x: | Uses different CSRF/authentication stack. |
-  | **Pepper.ru** (Russia) | :x: | Uses different cookie & session mechanisms. |
-  | **Pelando** (Brazil) | :x: | Runs on a different non-GraphQL legacy engine. |
-  | **Desidime** (India) | :x: | Runs on a different non-GraphQL legacy engine. |
-  | **Pepper.nl** (Netherlands) | :x: | Platform shutdown (no valid DNS records). |
+  | **Pepper.it** (Italy) | `pepper.it` | :x: | Uses different CSRF/authentication stack. |
+  | **Pepper.ru** (Russia) | `pepper.ru` | :x: | Uses different cookie & session mechanisms. |
+  | **Pelando** (Brazil) | `pelando.com.br` | :x: | Runs on a different non-GraphQL legacy engine. |
+  | **Desidime** (India) | `desidime.com` | :x: | Runs on a different non-GraphQL legacy engine. |
+  | **Pepper.nl** (Netherlands) | `pepper.nl` | :x: | Platform shutdown (no valid DNS records). |
 
 - 🔐 **Optional Authentication:**
   - Login optionally during setup to unlock personalized account sensors.
@@ -165,21 +165,27 @@ Deal arrays in sensor and binary sensor attributes use a lightweight structure c
 The integration registers actions to programmatically interact:
 
 ### `pepper.search`
+
 Search for deals on the selected platform using HTML search scraping.
 
 **Service Data:**
+
 - `query` (string, required): The keyword to search for (e.g. `rtx 5080`).
 
 **Response Data:**
+
 - `deals`: A list of matching deals, each containing `title` and `url`.
 
 ### `pepper.refresh`
+
 Force the integration to immediately pull the latest data from the platform.
 
 ### `pepper.set_search_query`
+
 Update the search query string for the dynamic search sensor (`sensor.mydealz_germany_dynamic_search`) to track live search results on your dashboard.
 
 **Service Data:**
+
 - `query` (string, optional): The query to run for the dynamic search sensor (e.g. `rtx 4080`). Leave blank to clear.
 
 ---
@@ -232,6 +238,7 @@ This integration is available via the official Home Assistant **Marketplace** (H
 ## 🛡️ Anti-Ban Protections
 
 To prevent rate-limiting and session blocks by Cloudflare WAF or Pepper's server security, the integration implements a multi-layer anti-ban strategy:
+
 1. **User-Agent Rotation:** Mimics authentic user sessions by rotating actual modern browser User-Agents.
 2. **Accept Signatures:** Sends matching headers (`Sec-CH-UA`, `Sec-Fetch-Site`, etc.) matching the generated User-Agent signature.
 3. **Random Jitter Delay:** Every background coordinator poll is delayed by a random offset of `2.0` to `6.0` seconds to evade periodic profiling detection.
@@ -243,6 +250,7 @@ To prevent rate-limiting and session blocks by Cloudflare WAF or Pepper's server
 ## 🎨 Dashboard Card Examples
 
 ### 1. Markdown Card listing top deals
+
 A native Markdown card that loops through the deals attribute list and outputs them in a clean format:
 
 ```yaml
@@ -315,7 +323,6 @@ For in-depth details on the private GraphQL endpoints, query schemas, variables,
 </div>
 
 ---
-
 
 ## 🔌 Recommended Hardware & Ecosystem Links
 
