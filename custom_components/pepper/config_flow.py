@@ -3,7 +3,10 @@
 from collections.abc import Mapping
 from typing import Any
 
-import voluptuous as vol
+try:
+    import probatio as vol
+except ImportError:
+    import voluptuous as vol  # type: ignore[no-redef]
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.const import CONF_SCAN_INTERVAL
@@ -207,8 +210,13 @@ class PepperOptionsFlowHandler(config_entries.OptionsFlow):
                     self.config_entry, data=new_data
                 )
 
-                # Save remaining options
-                return self.async_create_entry(title="", data=user_input)
+                # Save remaining non-credential options
+                options_data = {
+                    k: v
+                    for k, v in user_input.items()
+                    if k not in (CONF_USERNAME, CONF_PASSWORD)
+                }
+                return self.async_create_entry(title="", data=options_data)
             except PepperAuthError:
                 errors["base"] = "invalid_auth"
             except Exception:

@@ -6,7 +6,7 @@ authors = [
     {name = "FaserF", email = "github@fabiseitz.de"}
 ]
 readme = "README.md"
-requires-python = "==3.15.2"
+requires-python = "==3.15.3"
 
 [tool.ruff]
 target-version = "py312"
@@ -37,6 +37,9 @@ disable_error_code = ["misc", "call-arg", "import-untyped"]
 
 
 [tool.pytest.ini_options]
+pythonpath = [
+    ".",
+]
 testpaths = [
     "tests",
 ]
@@ -49,7 +52,7 @@ asyncio_mode = "auto"
 [dependency-groups]
 dev = [
     "mypy==2.4.1",
-    "pytest==9.1.1",
-    "pytest-asyncio==1.4.1.post1",
-    "ruff==0.15.21",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.7",
 ]

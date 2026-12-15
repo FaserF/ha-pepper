@@ -1,6 +1,9 @@
 import logging
 
-import voluptuous as vol
+try:
+    import probatio as vol
+except ImportError:
+    import voluptuous as vol  # type: ignore[no-redef]
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_SCAN_INTERVAL, Platform
 from homeassistant.core import (
@@ -40,17 +43,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         CONF_SCAN_INTERVAL, entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
     )
 
-    username = entry.options.get(CONF_USERNAME, entry.data.get(CONF_USERNAME))
-    password = entry.options.get(CONF_PASSWORD, entry.data.get(CONF_PASSWORD))
+    username = entry.data.get(CONF_USERNAME)
+    password = entry.data.get(CONF_PASSWORD)
 
     cookies = entry.data.get("cookies")
     xsrf_token = entry.data.get("xsrf_token")
     headers = entry.data.get("headers")
-
-    if username != entry.data.get(CONF_USERNAME):
-        cookies = None
-        xsrf_token = None
-        headers = None
 
     _LOGGER.debug(
         "Setting up entry %s. Username: %s. Cookies: %s. Has Token: %s. Has Headers: %s",
@@ -81,14 +79,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         entry_id=entry.entry_id,
     )
 
-    # Initial data refresh
-    await coordinator.async_config_entry_first_refresh()
-
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     _async_register_services(hass)
+
+    entry.async_create_background_task(
+        hass,
+        coordinator.async_refresh(),
+        f"{DOMAIN}_first_refresh_{entry.entry_id}",
+    )
 
     # Register listener for options updates
     entry.async_on_unload(entry.add_update_listener(async_update_listener))
