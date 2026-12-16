@@ -27,11 +27,23 @@
           "username": "Benutzername",
           "password": "Passwort"
         }
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Datenschutz",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+        }
       }
     },
     "error": {
       "cannot_connect": "Verbindung zur ausgewählten Pepper-Plattform fehlgeschlagen. Bitte prüfe deine Internetverbindung und versuche es erneut.",
-      "invalid_auth": "Ungültiger Benutzername oder ungültiges Passwort."
+      "invalid_auth": "Ungültiger Benutzername oder ungültiges Passwort.",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieser Dienst ist bereits eingerichtet."
     }
   },
   "options": {

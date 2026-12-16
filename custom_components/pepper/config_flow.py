@@ -12,6 +12,7 @@ from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.const import CONF_SCAN_INTERVAL
 from homeassistant.core import callback
 
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_FILTER_KEYWORDS,
     CONF_FILTER_MAX_PRICE,
@@ -37,7 +38,7 @@ from .const import (
 from .pepper_api import PepperAPI, PepperAuthError
 
 
-class PepperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
+class PepperConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
     """Handle a config flow for Pepper."""
 
     VERSION = 1
@@ -73,7 +74,7 @@ class PepperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignor
                     user_input[CONF_PLATFORM], user_input[CONF_PLATFORM]
                 )
                 title = f"{name} ({user_input[CONF_SORT_MODE].capitalize()})"
-                return self.async_create_entry(title=title, data=user_input)
+                return await self.async_finish_with_privacy(title=title, data=user_input)
             except PepperAuthError:
                 errors["base"] = "invalid_auth"
             except Exception:
@@ -175,7 +176,7 @@ class PepperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignor
         return PepperOptionsFlowHandler()
 
 
-class PepperOptionsFlowHandler(config_entries.OptionsFlow):
+class PepperOptionsFlowHandler(BaseOptionsFlow):
     """Handle Pepper options flow."""
 
     async def async_step_init(

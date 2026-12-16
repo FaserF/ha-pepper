@@ -27,11 +27,23 @@
           "username": "Username",
           "password": "Password"
         }
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "error": {
       "cannot_connect": "Failed to connect to the selected Pepper platform. Check your internet connection or try again.",
-      "invalid_auth": "Invalid username or password."
+      "invalid_auth": "Invalid username or password.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This service is already configured."
     }
   },
   "options": {
