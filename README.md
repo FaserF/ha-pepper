@@ -1,5 +1,11 @@
 <!-- readme:header-start -->
-# ha-pepper
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Pepper&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=An%20unofficial%20Home%20Assistant%20integration%20for%20Pepper%20deal%20sharing%20platforms%20%28MyDealz%2C%20Ho...&descAlignY=68&descSize=18" alt="Pepper Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
+# Pepper
 
 <!-- ha-marketplace:exclude-start -->
 [![CI](https://github.com/FaserF/ha-pepper/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-pepper/actions/workflows/ci.yml)
@@ -8,22 +14,28 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-pepper.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-pepper&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pepper)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-pepper/)
 <!-- ha-marketplace:exclude-end -->
+
+An unofficial Home Assistant integration for Pepper deal sharing platforms (MyDealz, HotUKDeals, Chollometro, Dealabs, and more) utilizing the private internal GraphQL API. Track top deals, monitor custom keywords, and configure temperature alerts natively on your dashboard.
 
 ## 🧭 Quick Links
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| [📖 Repository](https://github.com/FaserF/ha-pepper) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-pepper/issues) |
-| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+| [📖 Docs](https://faserf.github.io/ha-pepper/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-pepper/issues) |
+| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
+<!-- readme:docs-start -->
+## 📖 Documentation & Guides
+
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-pepper/](https://faserf.github.io/ha-pepper/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+
+[📦 Installation](https://faserf.github.io/ha-pepper/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-pepper/configuration/) · [🛡️ Security](https://faserf.github.io/ha-pepper/security/) · [📄 Pepper Api](https://faserf.github.io/ha-pepper/pepper-api/) · [📄 Support](https://faserf.github.io/ha-pepper/support/)
+<!-- readme:docs-end -->
+
 <!-- readme:custom-start -->
-﻿# Pepper Deal Platforms (for Home Assistant)
-
-<!-- ha-marketplace:exclude-start -->
-<!-- ha-marketplace:exclude-end -->
-
 A powerful, robust Home Assistant integration for **Pepper Deal Platforms** (MyDealz, HotUKDeals, Chollometro, Dealabs, etc.). Monitor hot deals, track specific keywords, and receive fire-alerts directly on your smart home dashboard.
 
 ---
@@ -361,6 +373,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`pepper`).
 
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
 
@@ -375,6 +389,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 [![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
 
 </div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->

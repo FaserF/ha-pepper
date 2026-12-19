@@ -1,11 +1,9 @@
-# Hermes Fleet Configuration
 type: ha-integration
-
 ha_integration:
   domain: pepper
   categories:
-    - productivity_information.shopping_groceries
-  min_ha_version: "2024.12.0"
+  - productivity_information.shopping_groceries
+  min_ha_version: 2024.12.0
 profile: full
 openhands:
   enabled: true
@@ -16,15 +14,33 @@ code_review:
 releases:
   enabled: true
 permissions:
-  # admins: (optional — omit to auto-detect from repo owner + collaborator write/admin permissions)
-  # admins:
-  #   - FaserF
-  #   - Eidolf
   allow_collaborators: true
   public_actions:
-    - review
-    - help
+  - review
+  - help
   restricted_actions:
-    - resolve
-    - autofix
-    - pause
+  - resolve
+  - autofix
+  - pause
+deprecated: false
+pages:
+  enabled: true
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: ha-pepper
+  title: Pepper
+  tagline: An unofficial Home Assistant integration for Pepper deal sharing platforms
+    (MyDealz, HotUKDeals, Chollometro, Dealabs, and more) utilizing the private internal
+    GraphQL API. Track top deals, monitor custom keywords, and configure temperature
+    alerts natively on your dashboard.
+  docs_url: https://faserf.github.io/ha-pepper/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true
