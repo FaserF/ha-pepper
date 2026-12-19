@@ -26,8 +26,8 @@ from .const import (
     DOMAIN,
 )
 from .coordinator import PepperDataUpdateCoordinator
-from .pepper_api import PepperAPI
 from .frontend import async_setup_frontend
+from .pepper_api import PepperAPI
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -95,8 +95,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Register listener for options updates
     entry.async_on_unload(entry.add_update_listener(async_update_listener))
 
-    show_sidebar = bool(entry.options.get('show_in_sidebar', False))
-    entry.async_on_unload(await async_setup_frontend(hass, show_in_sidebar=show_sidebar))
+    show_sidebar = bool(entry.options.get("show_in_sidebar", False))
+    entry.async_on_unload(
+        await async_setup_frontend(hass, show_in_sidebar=show_sidebar)
+    )
     return True
 
 
