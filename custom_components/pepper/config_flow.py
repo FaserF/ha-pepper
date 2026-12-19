@@ -74,7 +74,9 @@ class PepperConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
                     user_input[CONF_PLATFORM], user_input[CONF_PLATFORM]
                 )
                 title = f"{name} ({user_input[CONF_SORT_MODE].capitalize()})"
-                return await self.async_finish_with_privacy(title=title, data=user_input)
+                return await self.async_finish_with_privacy(
+                    title=title, data=user_input
+                )
             except PepperAuthError:
                 errors["base"] = "invalid_auth"
             except Exception:
