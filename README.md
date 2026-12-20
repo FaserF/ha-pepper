@@ -32,20 +32,11 @@ An unofficial Home Assistant integration for Pepper deal sharing platforms (MyDe
 
 > Browse the interactive documentation UI at **[https://faserf.github.io/ha-pepper/](https://faserf.github.io/ha-pepper/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
-[📦 Installation](https://faserf.github.io/ha-pepper/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-pepper/configuration/) · [🛡️ Security](https://faserf.github.io/ha-pepper/security/) · [📄 Pepper Api](https://faserf.github.io/ha-pepper/pepper-api/) · [📄 Support](https://faserf.github.io/ha-pepper/support/)
+[📦 Installation](https://faserf.github.io/ha-pepper/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-pepper/configuration/) · [🛡️ Security](https://faserf.github.io/ha-pepper/security/) · [📄 Pepper Api](https://faserf.github.io/ha-pepper/pepper_api/) · [📄 Support](https://faserf.github.io/ha-pepper/support/)
 <!-- readme:docs-end -->
 
 <!-- readme:custom-start -->
 A powerful, robust Home Assistant integration for **Pepper Deal Platforms** (MyDealz, HotUKDeals, Chollometro, Dealabs, etc.). Monitor hot deals, track specific keywords, and receive fire-alerts directly on your smart home dashboard.
-
----
-
-## 🧭 Quick Links
-
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Features](#-features) | [📦 Installation](#-installation) | [⚙️ Configuration](#️-configuration) | [🛠️ Options](#️-options-flow) |
-| [🛡️ Anti-Ban Protections](#-anti-ban-protections) | [🎨 Dashboard Examples](#-dashboard-card-examples) | [🧑‍💻 Development](#-development) | [📄 License](#-license) |
 
 ---
 
@@ -238,29 +229,6 @@ Adding the Pepper platform is done entirely in the UI.
 ---
 
 <!-- ha-marketplace:exclude-start -->
-## 📦 Installation
-
-### Home Assistant Marketplace (fka HACS) (Recommended)
-
-This integration is available via the official Home Assistant **Marketplace** (HA 2026.11+) or as a custom repository.
-
-
-1. Open Marketplace in Home Assistant.
-2. Click **Integrations** and select the three dots in the top-right corner.
-3. Select **Custom repositories**.
-4. Add the URL of the repository: `https://github.com/FaserF/ha-pepper` and select **Integration** as category.
-5. Click **Add** and download/install the integration.
-6. Restart Home Assistant.
-
-### Manual Installation
-
-1. Download the latest release `.zip` file from the [Releases page](https://github.com/FaserF/ha-pepper/releases).
-2. Extract the `custom_components/pepper` directory into your Home Assistant's `config/custom_components/` directory.
-3. Restart Home Assistant.
-
----
-<!-- ha-marketplace:exclude-end -->
-
 ## 🛡️ Anti-Ban Protections
 
 To prevent rate-limiting and session blocks by Cloudflare WAF or Pepper's server security, the integration implements a multi-layer anti-ban strategy:
@@ -343,7 +311,6 @@ For in-depth details on the private GraphQL endpoints, query schemas, variables,
 
 <div align="center">
 
-
 </div>
 
 ---
@@ -356,10 +323,6 @@ For in-depth details on the private GraphQL endpoints, query schemas, variables,
 | **Tasmota Smart Plugs & Sensors** | 100% local power measurement & OTA firmware updates | [Official Device Page →](https://fabiseitz.de/go/ha-tasmota) |
 
 ---
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
@@ -390,7 +353,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
