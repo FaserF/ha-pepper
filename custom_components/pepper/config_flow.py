@@ -12,7 +12,11 @@ from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.const import CONF_SCAN_INTERVAL
 from homeassistant.core import callback
 
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from .config_flow_base import (
+    BaseConfigFlow,
+    BaseOptionsFlow,
+    build_password_selector,
+)
 from .const import (
     CONF_FILTER_KEYWORDS,
     CONF_FILTER_MAX_PRICE,
@@ -102,7 +106,7 @@ class PepperConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
                     vol.Coerce(int), vol.Range(min=1, max=50)
                 ),
                 vol.Optional(CONF_USERNAME, default=""): vol.Coerce(str),
-                vol.Optional(CONF_PASSWORD, default=""): vol.Coerce(str),
+                vol.Optional(CONF_PASSWORD, default=""): build_password_selector(),
                 vol.Optional(
                     CONF_FILTER_MIN_TEMP, default=DEFAULT_FILTER_MIN_TEMP
                 ): vol.Coerce(int),
