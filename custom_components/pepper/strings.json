@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure Pepper Deal Platform",
+        "description": "Select your preferred Pepper platform and configure sorting and sync settings. Providing username and password is optional. Without login, personalized features (like user thread/comment count sensors) will not be available.",
+        "data": {
+          "platform": "Pepper Platform Site",
+          "sort_mode": "Deals Sort Mode",
+          "scan_interval": "Update Interval (minutes)",
+          "keywords": "Tracked Keywords (comma-separated)",
+          "groups": "Deal Groups (comma-separated)",
+          "temp_threshold": "Temperature Threshold for Alerts",
+          "limit": "Max Deals to Fetch",
+          "username": "Username (Optional)",
+          "password": "Password (Optional)",
+          "filter_min_temp": "Smart Filter: Minimum Temperature",
+          "filter_max_price": "Smart Filter: Maximum Price",
+          "filter_merchants": "Smart Filter: Merchants (comma-separated)",
+          "filter_keywords": "Smart Filter: Keywords (comma-separated)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Pepper",
+        "description": "Please enter updated credentials for {platform}.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the selected Pepper platform. Check your internet connection or try again.",
+      "invalid_auth": "Invalid username or password.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "unknown": "Unexpected error occurred.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
+    },
+    "abort": {
+      "already_configured": "This service is already configured.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "single_instance_allowed": "Only a single instance is supported.",
+      "unknown": "Unexpected error occurred."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pepper Options",
+        "description": "Adjust the configuration for your Pepper integration instance.",
+        "data": {
+          "sort_mode": "Deals Sort Mode",
+          "scan_interval": "Update Interval (minutes)",
+          "keywords": "Tracked Keywords (comma-separated)",
+          "groups": "Deal Groups (comma-separated)",
+          "temp_threshold": "Temperature Threshold for Alerts",
+          "limit": "Max Deals to Fetch",
+          "username": "Username (Optional)",
+          "password": "Password (Optional)",
+          "filter_min_temp": "Smart Filter: Minimum Temperature",
+          "filter_max_price": "Smart Filter: Maximum Price",
+          "filter_merchants": "Smart Filter: Merchants (comma-separated)",
+          "filter_keywords": "Smart Filter: Keywords (comma-separated)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the selected Pepper platform. Check your internet connection or try again.",
+      "invalid_auth": "Invalid username or password."
+    }
+  },
+  "services": {
+    "search": {
+      "name": "Search Deals",
+      "description": "Search the selected Pepper platform for active deals.",
+      "fields": {
+        "query": {
+          "name": "Query",
+          "description": "The keyword to search for (e.g. 'playstation')."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Force the integration to immediately pull the latest data from the platform."
+    },
+    "set_search_query": {
+      "name": "Set Dynamic Search Query",
+      "description": "Update the dynamic search query string to show custom live deals on the dashboard sensor.",
+      "fields": {
+        "query": {
+          "name": "Query",
+          "description": "The query to run for the dynamic search sensor (e.g., 'rtx 4080'). Leave blank to disable."
+        }
+      }
+    }
+  }
+}
