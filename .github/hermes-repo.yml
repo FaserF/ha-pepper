@@ -1,0 +1,16 @@
+line_limit:
+  exclude:
+  - path: custom_components/pepper/static/panel/pepper-panel.js
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/pepper/sensors/deals.py
+    reason: legacy pre-v8 file pending modular split
+  - path: tests/test_api_client.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/pepper/config_flow_introspection.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/pepper/config_flow_helpers.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/pepper/config_flow_base.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/pepper/pepper_api.py
+    reason: legacy pre-v8 file pending modular split
