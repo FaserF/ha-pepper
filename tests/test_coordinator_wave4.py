@@ -11,13 +11,22 @@ from custom_components.pepper import coordinator as coord_mod
 from custom_components.pepper.pepper_api import PepperAuthError
 
 
-def _make_coord(api: MagicMock | None = None, limit: int = 2) -> coord_mod.PepperDataUpdateCoordinator:
+def _make_coord(
+    api: MagicMock | None = None, limit: int = 2
+) -> coord_mod.PepperDataUpdateCoordinator:
     hass = MagicMock()
     hass.async_add_executor_job = AsyncMock(side_effect=lambda fn, *a: fn(*a))
-    fake_api = api or MagicMock(platform="mydealz.de", username="alice", _session_authenticated=True)
+    fake_api = api or MagicMock(
+        platform="mydealz.de", username="alice", _session_authenticated=True
+    )
     with patch("homeassistant.helpers.storage.Store", return_value=MagicMock()):
         coord = coord_mod.PepperDataUpdateCoordinator(
-            hass, fake_api, sort_mode="hot", update_interval_min=30, limit=limit, entry_id="p1"
+            hass,
+            fake_api,
+            sort_mode="hot",
+            update_interval_min=30,
+            limit=limit,
+            entry_id="p1",
         )
     coord.hass = hass
     coord.data = None
@@ -32,13 +41,23 @@ def _make_coord(api: MagicMock | None = None, limit: int = 2) -> coord_mod.Peppe
 async def test_coordinator_reuses_fresh_cache() -> None:
     coord = _make_coord()
     now = datetime(2026, 12, 23, 12, 0, tzinfo=UTC)
-    cached_payload = {"deals": [{"id": "1"}], "freebies": [], "vouchers": [], "profile": None}
+    cached_payload = {
+        "deals": [{"id": "1"}],
+        "freebies": [],
+        "vouchers": [],
+        "profile": None,
+    }
     coord._store.async_load = AsyncMock(
-        return_value={"data": cached_payload, "timestamp": (now - timedelta(minutes=5)).isoformat()}
+        return_value={
+            "data": cached_payload,
+            "timestamp": (now - timedelta(minutes=5)).isoformat(),
+        }
     )
     with (
         patch("homeassistant.util.dt.now", return_value=now),
-        patch("homeassistant.util.dt.parse_datetime", side_effect=datetime.fromisoformat),
+        patch(
+            "homeassistant.util.dt.parse_datetime", side_effect=datetime.fromisoformat
+        ),
     ):
         res = await coord._async_update_data()
     assert res == cached_payload
@@ -47,7 +66,9 @@ async def test_coordinator_reuses_fresh_cache() -> None:
 
 @pytest.mark.asyncio
 async def test_coordinator_live_fetch_slices_and_tracks_temp() -> None:
-    api = MagicMock(platform="mydealz.de", username="alice", _session_authenticated=False)
+    api = MagicMock(
+        platform="mydealz.de", username="alice", _session_authenticated=False
+    )
     api.get_deals.side_effect = [
         [
             {"id": "1", "price": 0, "temperature": 150.0},
@@ -63,7 +84,10 @@ async def test_coordinator_live_fetch_slices_and_tracks_temp() -> None:
     coord._previous_deals = {"1": 100.0}
     coord.dynamic_search_query = "tv"
 
-    with patch("homeassistant.util.dt.now", return_value=datetime(2026, 12, 23, 12, 0, tzinfo=UTC)):
+    with patch(
+        "homeassistant.util.dt.now",
+        return_value=datetime(2026, 12, 23, 12, 0, tzinfo=UTC),
+    ):
         res = await coord._async_update_data()
 
     assert len(res["deals"]) == 2
@@ -78,9 +102,17 @@ async def test_coordinator_live_fetch_slices_and_tracks_temp() -> None:
 
 @pytest.mark.asyncio
 async def test_coordinator_error_mapping(monkeypatch) -> None:
-    monkeypatch.setattr(coord_mod, "ConfigEntryAuthFailed", type("ConfigEntryAuthFailed", (Exception,), {}))
-    monkeypatch.setattr(coord_mod, "UpdateFailed", type("UpdateFailed", (Exception,), {}))
-    api = MagicMock(platform="mydealz.de", username="alice", _session_authenticated=True)
+    monkeypatch.setattr(
+        coord_mod,
+        "ConfigEntryAuthFailed",
+        type("ConfigEntryAuthFailed", (Exception,), {}),
+    )
+    monkeypatch.setattr(
+        coord_mod, "UpdateFailed", type("UpdateFailed", (Exception,), {})
+    )
+    api = MagicMock(
+        platform="mydealz.de", username="alice", _session_authenticated=True
+    )
     api._refresh_homepage.side_effect = PepperAuthError("expired")
     coord = _make_coord(api=api)
     with pytest.raises(Exception, match="Authentication failed"):

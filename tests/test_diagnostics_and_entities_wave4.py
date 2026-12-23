@@ -31,18 +31,24 @@ async def test_diagnostics_redacts_and_handles_missing_coordinator(monkeypatch) 
     monkeypatch.setattr(
         diagnostics,
         "async_redact_data",
-        lambda data, keys: {k: ("[REDACTED]" if k in keys else v) for k, v in data.items()},
+        lambda data, keys: {
+            k: ("[REDACTED]" if k in keys else v) for k, v in data.items()
+        },
     )
     entry = MagicMock()
     entry.entry_id = "p1"
-    entry.data = {const.CONF_USERNAME: "alice", const.CONF_PASSWORD: "secret", "platform": "mydealz.de"}
+    entry.data = {
+        const.CONF_USERNAME: "alice",
+        const.CONF_PASSWORD: "secret",
+        "platform": "mydealz.de",
+    }
     entry.options = {"xsrf_token": "tok"}
 
     hass_missing = MagicMock()
     hass_missing.data = {}
-    assert await diagnostics.async_get_config_entry_diagnostics(hass_missing, entry) == {
-        "error": "Coordinator not found"
-    }
+    assert await diagnostics.async_get_config_entry_diagnostics(
+        hass_missing, entry
+    ) == {"error": "Coordinator not found"}
 
     coord = MagicMock()
     coord.last_update_success = True

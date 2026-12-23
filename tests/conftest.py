@@ -61,7 +61,9 @@ except ImportError:
         def __class_getitem__(cls, _item):
             return cls
 
-    sys.modules["homeassistant.helpers.update_coordinator"].DataUpdateCoordinator = _MockDUC
+    sys.modules[
+        "homeassistant.helpers.update_coordinator"
+    ].DataUpdateCoordinator = _MockDUC
     sys.modules["homeassistant.helpers.update_coordinator"].UpdateFailed = type(
         "UpdateFailed", (Exception,), {}
     )
