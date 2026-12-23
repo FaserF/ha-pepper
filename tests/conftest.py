@@ -72,6 +72,7 @@ except ImportError:
     )
 else:
     import threading
+
     from homeassistant.helpers import frame
 
     _mock_hass = MagicMock()
