@@ -81,6 +81,15 @@
           "filter_max_price": "Smart Filter: Maximum Price",
           "filter_merchants": "Smart Filter: Merchants (comma-separated)",
           "filter_keywords": "Smart Filter: Keywords (comma-separated)"
+        },
+        "sections": {
+          "github_api": {
+            "name": "GitHub API (Optional)",
+            "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
+            "data": {
+              "github_token": "GitHub Personal Access Token (optional override)"
+            }
+          }
         }
       }
     },
