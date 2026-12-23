@@ -23,6 +23,7 @@ _STUB_MODULES = (
     "homeassistant.helpers.update_coordinator",
     "homeassistant.components",
     "homeassistant.components.binary_sensor",
+    "homeassistant.components.diagnostics",
     "homeassistant.components.frontend",
     "homeassistant.components.http",
     "homeassistant.components.sensor",
