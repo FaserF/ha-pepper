@@ -11,7 +11,6 @@ requires-python = ">=3.13"
 [tool.ruff]
 extend = ".github/faserf/ruff.toml"
 target-version = "py313"
-target-version = "py312"
 line-length = 88
 
 [tool.ruff.lint]
