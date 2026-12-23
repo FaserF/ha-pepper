@@ -44,7 +44,7 @@ An unofficial Home Assistant integration for Pepper deal sharing platforms (MyDe
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-pepper`
 - **HA Domain:** `pepper` (`cloud_polling`)
-- **Detected CLI Flags:** 8 option(s)
+- **Detected CLI Flags:** 3 option(s)
 
 ## 📋 Prerequisites
 
