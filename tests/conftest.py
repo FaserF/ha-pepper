@@ -73,9 +73,14 @@ except ImportError:
 else:
     import threading
 
+    import pytest
     from homeassistant.helpers import frame
 
-    _mock_hass = MagicMock()
-    _mock_hass.loop = MagicMock(spec=["call_soon_threadsafe"])
-    _mock_hass.loop_thread_id = threading.get_ident()
-    frame.async_setup(_mock_hass)
+    @pytest.fixture(autouse=True)
+    def _ensure_ha_frame_helper():
+        """Ensure HA frame helper is initialized even when tests pass a mock hass."""
+        _mock_hass = MagicMock()
+        _mock_hass.loop = MagicMock(spec=["call_soon_threadsafe"])
+        _mock_hass.loop_thread_id = threading.get_ident()
+        frame.async_setup(_mock_hass)
+        yield
