@@ -75,6 +75,8 @@ An unofficial Home Assistant integration for Pepper deal sharing platforms (MyDe
 | `filter_merchants` | `config:user, options:init` | `string/auto` | Smart Filter: Merchants (comma-separated) |
 | `filter_keywords` | `config:user, options:init` | `string/auto` | Smart Filter: Keywords (comma-separated) |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 
 ## 🔌 Services & Endpoints
 
