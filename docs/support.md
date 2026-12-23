@@ -17,4 +17,4 @@
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](https://github.com/FaserF/ha-mydealz/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/FaserF/ha-pepper/blob/main/LICENSE) file for details.
