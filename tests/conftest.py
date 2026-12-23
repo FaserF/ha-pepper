@@ -20,6 +20,7 @@ _STUB_MODULES = (
     "homeassistant.helpers.entity_platform",
     "homeassistant.helpers.issue_registry",
     "homeassistant.helpers.service",
+    "homeassistant.helpers.storage",
     "homeassistant.helpers.update_coordinator",
     "homeassistant.components",
     "homeassistant.components.binary_sensor",
@@ -44,3 +45,26 @@ except ImportError:
             )
             _m.__path__ = []
             sys.modules[_mod_name] = _m
+        if "." in _mod_name:
+            _parent_name, _child_name = _mod_name.rsplit(".", 1)
+            if _parent_name in sys.modules:
+                setattr(sys.modules[_parent_name], _child_name, sys.modules[_mod_name])
+
+    class _MockDUC:
+        def __init__(self, hass, logger, *, name="", update_interval=None):
+            self.hass = hass
+            self.logger = logger
+            self.name = name
+            self.update_interval = update_interval
+            self.data = None
+
+        def __class_getitem__(cls, _item):
+            return cls
+
+    sys.modules["homeassistant.helpers.update_coordinator"].DataUpdateCoordinator = _MockDUC
+    sys.modules["homeassistant.helpers.update_coordinator"].UpdateFailed = type(
+        "UpdateFailed", (Exception,), {}
+    )
+    sys.modules["homeassistant.exceptions"].ConfigEntryAuthFailed = type(
+        "ConfigEntryAuthFailed", (Exception,), {}
+    )
