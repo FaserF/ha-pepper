@@ -5,7 +5,7 @@
 1. Open Marketplace in Home Assistant.
 2. Click on **Integrations** and select the three dots in the top-right corner.
 3. Select **Custom repositories**.
-4. Add the URL of the repository: `https://github.com/FaserF/ha-mydealz` and select **Integration** as category.
+4. Add the URL of the repository: `https://github.com/FaserF/ha-pepper` and select **Integration** as category.
 5. Click **Add** and then download/install the integration.
 6. Restart Home Assistant.
 
