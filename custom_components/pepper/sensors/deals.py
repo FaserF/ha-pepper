@@ -421,6 +421,7 @@ class PepperFreshestDealSensor(PepperEntity, SensorEntity):
         deal = self._get_freshest_deal()
         return {"deal": _slim_deal(deal)} if deal else {}
 
+
 from .deals_extra import (  # noqa: E402,F401
     PepperDynamicSearchSensor,
     PepperGroupDealCountSensor,
