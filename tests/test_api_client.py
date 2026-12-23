@@ -1,22 +1,29 @@
 # ruff: noqa: E402
 """Tests for Pepper API client connection, auth, and queries."""
 
+import importlib.machinery
 import sys
 from unittest.mock import MagicMock
 
 # Mock homeassistant modules to prevent import errors during collection
-sys.modules["homeassistant"] = MagicMock()
-sys.modules["homeassistant.const"] = MagicMock()
-sys.modules["homeassistant.core"] = MagicMock()
-sys.modules["homeassistant.config_entries"] = MagicMock()
-sys.modules["homeassistant.helpers"] = MagicMock()
-sys.modules["homeassistant.helpers.update_coordinator"] = MagicMock()
-sys.modules["homeassistant.helpers.entity_platform"] = MagicMock()
-sys.modules["homeassistant.helpers.device_registry"] = MagicMock()
-sys.modules["homeassistant.components"] = MagicMock()
-sys.modules["homeassistant.components.sensor"] = MagicMock()
-sys.modules["homeassistant.components.binary_sensor"] = MagicMock()
-sys.modules["voluptuous"] = MagicMock()
+for _mod_name in (
+    "homeassistant",
+    "homeassistant.const",
+    "homeassistant.core",
+    "homeassistant.config_entries",
+    "homeassistant.helpers",
+    "homeassistant.helpers.update_coordinator",
+    "homeassistant.helpers.entity_platform",
+    "homeassistant.helpers.device_registry",
+    "homeassistant.components",
+    "homeassistant.components.sensor",
+    "homeassistant.components.binary_sensor",
+    "voluptuous",
+):
+    _m = MagicMock()
+    _m.__spec__ = importlib.machinery.ModuleSpec(_mod_name, None, is_package=True)
+    _m.__path__ = []
+    sys.modules.setdefault(_mod_name, _m)
 
 import json
 from unittest.mock import patch
