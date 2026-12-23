@@ -70,3 +70,11 @@ except ImportError:
     sys.modules["homeassistant.exceptions"].ConfigEntryAuthFailed = type(
         "ConfigEntryAuthFailed", (Exception,), {}
     )
+else:
+    import threading
+    from homeassistant.helpers import frame
+
+    _mock_hass = MagicMock()
+    _mock_hass.loop = MagicMock(spec=["call_soon_threadsafe"])
+    _mock_hass.loop_thread_id = threading.get_ident()
+    frame.async_setup(_mock_hass)
