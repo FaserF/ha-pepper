@@ -1,0 +1,13 @@
+{
+  "services": {
+    "search": {
+      "service": "mdi:magnify"
+    },
+    "refresh": {
+      "service": "mdi:refresh"
+    },
+    "set_search_query": {
+      "service": "mdi:text-search"
+    }
+  }
+}
