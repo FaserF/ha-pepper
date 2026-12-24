@@ -28,9 +28,9 @@ An unofficial Home Assistant integration for Pepper deal sharing platforms (MyDe
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Documentation & Guides
+## 📖 Website, Live Demo & Documentation
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-pepper/](https://faserf.github.io/ha-pepper/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the website & interactive documentation at **[https://faserf.github.io/ha-pepper/](https://faserf.github.io/ha-pepper/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
 [📦 Installation](https://faserf.github.io/ha-pepper/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-pepper/configuration/) · [🛡️ Security](https://faserf.github.io/ha-pepper/security/) · [📄 Pepper Api](https://faserf.github.io/ha-pepper/pepper_api/) · [📄 Support](https://faserf.github.io/ha-pepper/support/)
 <!-- readme:docs-end -->
