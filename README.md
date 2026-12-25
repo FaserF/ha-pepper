@@ -1,14 +1,14 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Pepper&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=An%20unofficial%20Home%20Assistant%20integration%20for%20Pepper%20deal%20sharing%20platforms%20%28MyDealz%2C%20Ho...&descAlignY=68&descSize=18" alt="Pepper Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-pepper" alt="Pepper Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # Pepper
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-pepper/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-pepper/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-pepper/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-pepper/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-pepper/latest/pepper.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-pepper/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-pepper?style=flat-square)](https://github.com/FaserF/ha-pepper/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-pepper.svg?style=flat-square)](LICENSE)
@@ -21,10 +21,7 @@ An unofficial Home Assistant integration for Pepper deal sharing platforms (MyDe
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-pepper/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-pepper/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-pepper/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-pepper/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
