@@ -22,6 +22,19 @@ REDACT_KEYS = {
     "headers",
     "cookie",
     "authorization",
+    "email",
+    "title",
+}
+ISSUE_KEYS_TO_REDACT = {
+    CONF_PASSWORD,
+    CONF_USERNAME,
+    "password",
+    "username",
+    "cookies",
+    "cookie",
+    "xsrf_token",
+    "authorization",
+    "email",
 }
 
 

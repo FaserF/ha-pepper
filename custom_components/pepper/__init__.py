@@ -28,6 +28,7 @@ from .const import (
 from .coordinator import PepperDataUpdateCoordinator
 from .frontend import async_setup_frontend
 from .pepper_api import PepperAPI
+from .pii_migration import async_sanitize_entry_and_registry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -36,6 +37,7 @@ PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.U
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Pepper from a config entry."""
+    await async_sanitize_entry_and_registry(hass, entry, "Pepper")
     platform = entry.data.get(CONF_PLATFORM, DEFAULT_PLATFORM)
     sort_mode = entry.options.get(
         CONF_SORT_MODE, entry.data.get(CONF_SORT_MODE, DEFAULT_SORT_MODE)
@@ -52,9 +54,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     headers = entry.data.get("headers")
 
     _LOGGER.debug(
-        "Setting up entry %s. Username: %s. Cookies: %s. Has Token: %s. Has Headers: %s",
+        "Setting up entry %s. Has Username: %s. Cookies: %s. Has Token: %s. Has Headers: %s",
         entry.entry_id,
-        username,
+        bool(username),
         len(cookies) if cookies else None,
         xsrf_token is not None,
         headers is not None,
