@@ -8,6 +8,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+try:
+    from homeassistant.helpers.update_coordinator import (  # type: ignore[attr-defined]
+        UpdateFailedUnreachable,
+    )
+except ImportError:
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc, assignment]
+
 from .const import DOMAIN
 from .pepper_api import PepperAPI, PepperAuthError
 
@@ -205,4 +212,4 @@ class PepperDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 err,
                 exc_info=True,
             )
-            raise UpdateFailed(f"Error fetching Pepper data: {err}") from err
+            raise UpdateFailedUnreachable(f"Error fetching Pepper data: {err}") from err

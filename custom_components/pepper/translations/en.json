@@ -18,6 +18,21 @@
           "filter_max_price": "Smart Filter: Maximum Price",
           "filter_merchants": "Smart Filter: Merchants (comma-separated)",
           "filter_keywords": "Smart Filter: Keywords (comma-separated)"
+        },
+        "data_description": {
+          "platform": "Regional Pepper community site (e.g. mydealz, hotukdeals).",
+          "sort_mode": "Sort order applied to fetched deals (e.g. hot, new).",
+          "scan_interval": "Polling interval between automatic updates.",
+          "keywords": "Comma-separated keywords to monitor for matching deals.",
+          "groups": "Comma-separated Pepper deal category groups to fetch.",
+          "temp_threshold": "Minimum deal temperature required to trigger alerts.",
+          "limit": "Maximum number of deals fetched per refresh.",
+          "username": "Account username used for login.",
+          "password": "Account password (stored securely).",
+          "filter_min_temp": "Minimum deal temperature required by the smart filter.",
+          "filter_max_price": "Maximum price threshold for filtered deals.",
+          "filter_merchants": "Comma-separated merchant names to include in smart filters.",
+          "filter_keywords": "Comma-separated keywords used by the smart deal filter."
         }
       },
       "reauth_confirm": {
@@ -26,6 +41,10 @@
         "data": {
           "username": "Username",
           "password": "Password"
+        },
+        "data_description": {
+          "username": "Account username used for login.",
+          "password": "Account password (stored securely)."
         }
       },
       "privacy": {
@@ -35,6 +54,11 @@
           "privacy_accepted": "I understand and accept this data processing",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Confirm that you reviewed how this integration processes data.",
+          "sentinel_issues_opt_in": "Optionally share redacted error and diagnostic reports with HA Sentinel.",
+          "sentinel_analytics_opt_in": "Optionally share anonymous usage counters with HA Sentinel."
         }
       }
     },
@@ -88,8 +112,25 @@
             "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
             "data": {
               "github_token": "GitHub Personal Access Token (optional override)"
+            },
+            "data_description": {
+              "github_token": "Optional GitHub Personal Access Token to raise API rate limits for update checks."
             }
           }
+        },
+        "data_description": {
+          "sort_mode": "Sort order applied to fetched deals (e.g. hot, new).",
+          "scan_interval": "Polling interval between automatic updates.",
+          "keywords": "Comma-separated keywords to monitor for matching deals.",
+          "groups": "Comma-separated Pepper deal category groups to fetch.",
+          "temp_threshold": "Minimum deal temperature required to trigger alerts.",
+          "limit": "Maximum number of deals fetched per refresh.",
+          "username": "Account username used for login.",
+          "password": "Account password (stored securely).",
+          "filter_min_temp": "Minimum deal temperature required by the smart filter.",
+          "filter_max_price": "Maximum price threshold for filtered deals.",
+          "filter_merchants": "Comma-separated merchant names to include in smart filters.",
+          "filter_keywords": "Comma-separated keywords used by the smart deal filter."
         }
       }
     },
